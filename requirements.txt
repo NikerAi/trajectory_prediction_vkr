@@ -1,0 +1,5 @@
+torch==2.5.1+cu121
+pandas==2.3.3
+numpy==2.4.0
+python-dotenv==1.2.1
+torchinfo==1.8.0
