@@ -9,6 +9,7 @@ import torch
 from torch.utils.data import DataLoader
 import json
 from torchinfo import summary
+import argparse
 
 
 def train(dataset_name: str = r"dataset.csv", params_name: str = r".env.params"):
@@ -120,4 +121,27 @@ def train(dataset_name: str = r"dataset.csv", params_name: str = r".env.params")
 
 
 if __name__ == "__main__":
-	train()
+    parser = argparse.ArgumentParser(
+        description="Обучение модели предсказания траекторий"
+    )
+
+    parser.add_argument(
+        "--dataset_name",
+        type=str,
+        default="dataset.csv",
+        help="Название CSV-файла с датасетом"
+    )
+
+    parser.add_argument(
+        "--params_name",
+        type=str,
+        default=".env.params",
+        help="Название файла с параметрами обучения"
+    )
+
+    args = parser.parse_args()
+
+    train(
+        dataset_name=args.dataset_name,
+        params_name=args.params_name
+    )

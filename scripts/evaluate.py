@@ -8,12 +8,13 @@ from torch.utils.data import DataLoader
 import json
 from pathlib import Path
 import ast
+import argparse
 
 
 def test_model(
 		model_dir_name: str = "pretrained_model",
 		dataset_name: str = r"dataset.csv",
-	):
+):
 	"""
 	Выполняет загрузку обученной модели и соответствующих параметров
 	загружает тестовые данные и передает в predict_test
@@ -105,4 +106,27 @@ def test_model(
 
 
 if __name__ == "__main__":
-	test_model()
+	parser = argparse.ArgumentParser(
+		description="Оценка обученной модели на тестовом наборе"
+	)
+
+	parser.add_argument(
+		"--model_dir_name",
+		type=str,
+		default="pretrained_model",
+		help="Директория с сохраненной моделью"
+	)
+
+	parser.add_argument(
+		"--dataset_name",
+		type=str,
+		default="dataset.csv",
+		help="Название датасета"
+	)
+
+	args = parser.parse_args()
+
+	test_model(
+		model_dir_name=args.model_dir_name,
+		dataset_name=args.dataset_name
+	)
